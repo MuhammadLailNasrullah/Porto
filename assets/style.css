@@ -1060,6 +1060,284 @@ button {
 }
 
 /* ==========================================================================
+   DESKTOP ENHANCEMENT: FULL-WIDTH GRADIENT VIDEO + WIDENED LIQUID GLASS CARD
+   ========================================================================== */
+@media (min-width: 1025px) {
+    .about-split {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 660px;
+        padding: 76px max(28px, calc((100vw - 1320px) / 2 + 28px));
+        overflow: hidden;
+        background: #070D26;
+        isolation: isolate;
+    }
+
+    /* Full-bleed desktop video canvas */
+    .about-right {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        background: #070D26;
+    }
+
+    .about-right.reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .about-right .portrait-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        background: #070D26;
+    }
+
+    .about-right .editorial-banner-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: saturate(1.12) contrast(1.04);
+        transform: scale(1.02);
+        transition: transform 0.9s var(--ease-out);
+    }
+
+    .about-split:hover .editorial-banner-video {
+        transform: scale(1.045);
+    }
+
+    /* Multi-layer cobalt-to-sapphire cinematic gradient over the full-bleed video */
+    .about-right .banner-vignette {
+        background:
+            radial-gradient(ellipse 64% 85% at 20% 50%, rgba(20, 51, 204, 0.54) 0%, rgba(30, 64, 175, 0.24) 48%, transparent 80%),
+            radial-gradient(ellipse 46% 62% at 86% 24%, rgba(56, 189, 248, 0.24) 0%, transparent 66%),
+            linear-gradient(
+                106deg,
+                rgba(7, 15, 48, 0.84) 0%,
+                rgba(20, 51, 204, 0.46) 36%,
+                rgba(37, 99, 235, 0.20) 64%,
+                rgba(8, 13, 34, 0.46) 100%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(6, 10, 26, 0.34) 0%,
+                transparent 20%,
+                transparent 78%,
+                rgba(6, 10, 26, 0.48) 100%
+            );
+    }
+
+    /* Widened About Me Liquid Glass Card */
+    .about-left {
+        --glass-x: 24%;
+        --glass-y: 18%;
+        position: relative;
+        z-index: 3;
+        width: clamp(600px, 60%, 790px);
+        padding: 44px 48px;
+        gap: 28px;
+        border-radius: 30px;
+        overflow: hidden;
+        isolation: isolate;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.22) 0%,
+            rgba(219, 234, 254, 0.11) 44%,
+            rgba(20, 51, 204, 0.18) 100%
+        );
+        backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+        -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        box-shadow:
+            0 28px 72px rgba(4, 10, 34, 0.44),
+            0 6px 24px rgba(20, 51, 204, 0.22),
+            inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+            inset 1px 0 1px rgba(255, 255, 255, 0.34),
+            inset 0 -1.5px 1px rgba(147, 197, 253, 0.34),
+            inset 0 0 36px rgba(255, 255, 255, 0.08);
+        transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s ease;
+    }
+
+    .about-left:hover {
+        border-color: rgba(255, 255, 255, 0.50);
+        box-shadow:
+            0 32px 80px rgba(4, 10, 34, 0.50),
+            0 8px 28px rgba(59, 99, 246, 0.28),
+            inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
+            inset 1px 0 1px rgba(255, 255, 255, 0.40),
+            inset 0 -1.5px 1px rgba(147, 197, 253, 0.42),
+            inset 0 0 42px rgba(255, 255, 255, 0.11);
+    }
+
+    /* Interactive liquid specular light sheen */
+    .about-left::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        background:
+            radial-gradient(
+                440px circle at var(--glass-x) var(--glass-y),
+                rgba(255, 255, 255, 0.30) 0%,
+                rgba(191, 219, 254, 0.12) 34%,
+                transparent 68%
+            ),
+            linear-gradient(
+                148deg,
+                rgba(255, 255, 255, 0.28) 0%,
+                rgba(255, 255, 255, 0.06) 24%,
+                transparent 50%,
+                rgba(147, 197, 253, 0.12) 100%
+            );
+    }
+
+    /* Soft curved-glass caustic inner rim glow */
+    .about-left::after {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        z-index: 0;
+        pointer-events: none;
+        border-radius: calc(30px - 1px);
+        background: radial-gradient(
+            ellipse 70% 52% at 88% 96%,
+            rgba(96, 165, 250, 0.22) 0%,
+            transparent 65%
+        );
+        box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.09);
+    }
+
+    .about-left > * {
+        position: relative;
+        z-index: 2;
+    }
+
+    .about-left .split-meta-top span {
+        padding: 5px 13px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40);
+        color: rgba(255, 255, 255, 0.94);
+        font-size: 0.75rem;
+    }
+
+    .about-left .about-greeting {
+        color: #E0F2FE;
+        text-shadow: 0 1px 10px rgba(7, 15, 48, 0.38);
+    }
+
+    .about-left .about-headline {
+        font-size: clamp(2.25rem, 3.2vw, 3.15rem);
+        text-shadow: 0 2px 18px rgba(7, 15, 48, 0.34);
+    }
+
+    .about-left .about-paragraph {
+        max-width: 100%;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.94);
+        text-shadow: 0 1px 12px rgba(7, 15, 48, 0.30);
+    }
+
+    .about-left .btn-white-pill {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(239, 246, 255, 0.88) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+            0 10px 26px rgba(7, 15, 48, 0.24),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .about-left .mono-light {
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Top-right Liquid Glass video controls & year pill */
+    .about-right .portrait-tag {
+        top: 26px;
+        left: auto;
+        right: calc(max(28px, calc((100vw - 1320px) / 2 + 28px)) + 154px);
+        padding: 6px 14px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        box-shadow:
+            0 10px 26px rgba(5, 12, 36, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .about-right .banner-controls {
+        top: 26px;
+        right: max(28px, calc((100vw - 1320px) / 2 + 28px));
+        z-index: 4;
+    }
+
+    .about-right .banner-ctrl-btn {
+        height: 36px;
+        padding: 0 14px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        box-shadow:
+            0 10px 26px rgba(5, 12, 36, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.58);
+    }
+
+    /* Bottom-right Floating Liquid Glass Caption Card */
+    .about-right .portrait-caption-bar {
+        position: absolute;
+        right: max(28px, calc((100vw - 1320px) / 2 + 28px));
+        bottom: 28px;
+        z-index: 4;
+        max-width: min(360px, 32vw);
+        padding: 14px 18px;
+        border-radius: 22px;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.22) 0%,
+            rgba(219, 234, 254, 0.10) 55%,
+            rgba(20, 51, 204, 0.18) 100%
+        );
+        backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+        -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        box-shadow:
+            0 18px 44px rgba(5, 12, 36, 0.36),
+            inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+            inset 0 -1px 0 rgba(147, 197, 253, 0.30);
+    }
+
+    .about-right .portrait-exp-text {
+        color: #FFFFFF;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        text-shadow: 0 1px 10px rgba(7, 15, 48, 0.36);
+    }
+
+    .about-right .portrait-caption-bar .arrow-square {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        color: #FFFFFF;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+}
+
+/* ==========================================================================
    SLIDE 2: RESUME BENTO GRID (1px COBALT BORDERS)
    ========================================================================== */
 .section-editorial {

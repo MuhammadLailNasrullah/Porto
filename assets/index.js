@@ -238,6 +238,38 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }, { once: true });
 
+        // Ensure video reliably plays when #about scrolls into view on desktop
+        const aboutSection = document.getElementById("about");
+        if (aboutSection && "IntersectionObserver" in window) {
+            const videoObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting && bannerVideo.paused && !bannerVideo.dataset.userPaused) {
+                            tryAutoplay();
+                        }
+                    });
+                },
+                { threshold: 0.15 }
+            );
+            videoObserver.observe(aboutSection);
+        }
+
+        // Interactive Liquid Glass specular highlight tracking on desktop
+        const aboutGlassCard = document.querySelector(".about-left");
+        if (aboutGlassCard && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+            aboutGlassCard.addEventListener("pointermove", (e) => {
+                const rect = aboutGlassCard.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                aboutGlassCard.style.setProperty("--glass-x", `${x.toFixed(1)}%`);
+                aboutGlassCard.style.setProperty("--glass-y", `${y.toFixed(1)}%`);
+            });
+            aboutGlassCard.addEventListener("pointerleave", () => {
+                aboutGlassCard.style.setProperty("--glass-x", "24%");
+                aboutGlassCard.style.setProperty("--glass-y", "18%");
+            });
+        }
+
         if (muteBtn) {
             muteBtn.addEventListener("click", () => {
                 bannerVideo.muted = !bannerVideo.muted;
