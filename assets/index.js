@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const header = document.getElementById("siteHeader");
     const scrollProgress = document.getElementById("scrollProgress");
     const backToTop = document.getElementById("backToTop");
@@ -8,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const navLinks = Array.from(document.querySelectorAll(".nav-link"));
     const dockLinks = Array.from(document.querySelectorAll("[data-dock-target]"));
     const sections = Array.from(document.querySelectorAll("section[id]"));
+    const chapterTitles = Array.from(document.querySelectorAll(".chapter-title-row"));
     const copyToast = document.getElementById("copyToast");
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -69,6 +69,18 @@ document.addEventListener("DOMContentLoaded", () => {
         dockLinks.forEach((item) => {
             item.classList.toggle("active", item.getAttribute("data-dock-target") === dockActive);
         });
+
+        // Subtle kinetic horizontal drift on chapter headings saat scroll
+        const vh = window.innerHeight || 800;
+        chapterTitles.forEach((row, idx) => {
+            const rect = row.getBoundingClientRect();
+            if (rect.top < vh && rect.bottom > 0) {
+                const ratio = (rect.top / vh - 0.5);
+                const dir = idx % 2 === 0 ? 1 : -1;
+                const shift = clamp(ratio * 26 * dir, -22, 22);
+                row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+            }
+        });
     };
 
     const animateScroll = (now) => {
@@ -97,14 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const smoothScrollTo = (destinationY) => {
         const clampedTarget = clamp(destinationY, 0, getMaxScroll());
 
-        if (prefersReducedMotion) {
-            window.scrollTo(0, clampedTarget);
-            currentY = clampedTarget;
-            targetY = clampedTarget;
-            updateScrollUI(clampedTarget);
-            return;
-        }
-
         if (!isAnimatingScroll) {
             currentY = window.scrollY;
             lastFrameTime = 0;
@@ -118,29 +122,27 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // Wheel momentum smooth scroll (desktop)
-    if (!prefersReducedMotion) {
-        window.addEventListener(
-            "wheel",
-            (e) => {
-                if (e.ctrlKey || document.body.classList.contains("modal-open")) return;
-                if (e.target.closest(".modal-box")) return;
+    window.addEventListener(
+        "wheel",
+        (e) => {
+            if (e.ctrlKey || document.body.classList.contains("modal-open")) return;
+            if (e.target.closest(".modal-box")) return;
 
-                e.preventDefault();
+            e.preventDefault();
 
-                let delta = e.deltaY;
-                if (e.deltaMode === 1) delta *= 36;
-                if (e.deltaMode === 2) delta *= window.innerHeight;
+            let delta = e.deltaY;
+            if (e.deltaMode === 1) delta *= 36;
+            if (e.deltaMode === 2) delta *= window.innerHeight;
 
-                if (!isAnimatingScroll) {
-                    currentY = window.scrollY;
-                    targetY = currentY;
-                }
+            if (!isAnimatingScroll) {
+                currentY = window.scrollY;
+                targetY = currentY;
+            }
 
-                smoothScrollTo(targetY + delta);
-            },
-            { passive: false }
-        );
-    }
+            smoothScrollTo(targetY + delta);
+        },
+        { passive: false }
+    );
 
     // Sinkronkan saat scroll lewat scrollbar, keyboard, touch, atau script
     window.addEventListener(
@@ -272,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
        ====================================================================== */
     const revealItems = document.querySelectorAll(".reveal");
 
-    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window) {
         const revealObserver = new IntersectionObserver(
             (entries, obs) => {
                 entries.forEach((entry, idx) => {
@@ -474,7 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
        ====================================================================== */
     // Count-up halus pada metrik Hero
     const metricNums = document.querySelectorAll("[data-count]");
-    if (!prefersReducedMotion && metricNums.length) {
+    if (metricNums.length) {
         metricNums.forEach((el) => {
             const target = parseInt(el.getAttribute("data-count") || "0", 10);
             const suffix = el.getAttribute("data-suffix") || "";
@@ -496,7 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 3D Tilt & Cursor Spotlight khusus perangkat pointer presisi (Desktop/Laptop)
-    if (!prefersReducedMotion && isFinePointer) {
+    if (isFinePointer) {
         const glassWindow = document.querySelector(".macos-glass-window");
         if (glassWindow) {
             glassWindow.addEventListener("mousemove", (e) => {

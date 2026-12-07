@@ -355,6 +355,7 @@ $documents = [
                             <span class="v-handle h-tr" aria-hidden="true"></span>
                             <span class="v-handle h-bl" aria-hidden="true"></span>
                             <span class="v-handle h-br" aria-hidden="true"></span>
+                            <span class="vector-dim mono" aria-hidden="true">312 × 48 px</span>
                             <span class="vector-name"><?= htmlspecialchars($site['nama']) ?></span>
                             <span class="vector-cursor" aria-hidden="true"><i class="bi bi-cursor-fill"></i></span>
                         </div>
@@ -465,37 +466,69 @@ $documents = [
             </div>
         </section>
 
-        <!-- Matte-Black Scrolling Marquee Strip -->
-        <div class="marquee-strip marquee-dark" aria-hidden="true">
-            <div class="marquee-track">
-                <span>PORTOFOLIO <?= htmlspecialchars($site['year']) ?></span>
-                <span class="m-sep">↘</span>
-                <span>LOCALSAFEROUTER</span>
-                <span class="m-sep">↘</span>
-                <span>PANGKALAN GUNAWAN</span>
-                <span class="m-sep">↘</span>
-                <span>BUKU TAMU KEMENPERIN</span>
-                <span class="m-sep">↘</span>
-                <span>SIGNALTRACE</span>
-                <span class="m-sep">↘</span>
-                <span>COFFEESHOP</span>
-                <span class="m-sep">↘</span>
-                <span>DETEKSI LONGSOR ARDUINO</span>
-                <span class="m-sep">↘</span>
-                <span>PORTOFOLIO <?= htmlspecialchars($site['year']) ?></span>
-                <span class="m-sep">↘</span>
-                <span>LOCALSAFEROUTER</span>
-                <span class="m-sep">↘</span>
-                <span>PANGKALAN GUNAWAN</span>
-                <span class="m-sep">↘</span>
-                <span>BUKU TAMU KEMENPERIN</span>
-                <span class="m-sep">↘</span>
-                <span>SIGNALTRACE</span>
-                <span class="m-sep">↘</span>
-                <span>COFFEESHOP</span>
-                <span class="m-sep">↘</span>
-                <span>DETEKSI LONGSOR ARDUINO</span>
-                <span class="m-sep">↘</span>
+        <!-- Dual-Band Seamless Running Marquee (Behance 2026 Style) -->
+        <div class="marquee-strip marquee-dark" data-marquee data-speed="1" aria-hidden="true">
+            <div class="marquee-viewport">
+                <div class="marquee-track">
+                    <div class="marquee-group">
+                        <span>PORTOFOLIO <?= htmlspecialchars($site['year']) ?></span>
+                        <span class="m-sep">↘</span>
+                        <span>LOCALSAFEROUTER</span>
+                        <span class="m-sep">↘</span>
+                        <span>PANGKALAN GUNAWAN</span>
+                        <span class="m-sep">↘</span>
+                        <span>BUKU TAMU KEMENPERIN</span>
+                        <span class="m-sep">↘</span>
+                        <span>SIGNALTRACE</span>
+                        <span class="m-sep">↘</span>
+                        <span>COFFEESHOP</span>
+                        <span class="m-sep">↘</span>
+                        <span>DETEKSI LONGSOR ARDUINO</span>
+                        <span class="m-sep">↘</span>
+                    </div>
+                    <div class="marquee-group" aria-hidden="true">
+                        <span>PORTOFOLIO <?= htmlspecialchars($site['year']) ?></span>
+                        <span class="m-sep">↘</span>
+                        <span>LOCALSAFEROUTER</span>
+                        <span class="m-sep">↘</span>
+                        <span>PANGKALAN GUNAWAN</span>
+                        <span class="m-sep">↘</span>
+                        <span>BUKU TAMU KEMENPERIN</span>
+                        <span class="m-sep">↘</span>
+                        <span>SIGNALTRACE</span>
+                        <span class="m-sep">↘</span>
+                        <span>COFFEESHOP</span>
+                        <span class="m-sep">↘</span>
+                        <span>DETEKSI LONGSOR ARDUINO</span>
+                        <span class="m-sep">↘</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="marquee-strip marquee-cobalt marquee-reverse marquee-slim" data-marquee data-speed="0.85" aria-hidden="true">
+            <div class="marquee-viewport">
+                <div class="marquee-track">
+                    <div class="marquee-group">
+                        <span class="pixel-font">01.</span><span>WEB DEVELOPMENT</span>
+                        <span class="m-sep">✦</span>
+                        <span class="pixel-font">02.</span><span>AI GATEWAY &amp; BACKEND</span>
+                        <span class="m-sep">✦</span>
+                        <span class="pixel-font">03.</span><span>IT SUPPORT &amp; IOT</span>
+                        <span class="m-sep">✦</span>
+                        <span class="pixel-font">04.</span><span>PHOTOGRAPHY &amp; VIDEOGRAPHY</span>
+                        <span class="m-sep">✦</span>
+                    </div>
+                    <div class="marquee-group" aria-hidden="true">
+                        <span class="pixel-font">01.</span><span>WEB DEVELOPMENT</span>
+                        <span class="m-sep">✦</span>
+                        <span class="pixel-font">02.</span><span>AI GATEWAY &amp; BACKEND</span>
+                        <span class="m-sep">✦</span>
+                        <span class="pixel-font">03.</span><span>IT SUPPORT &amp; IOT</span>
+                        <span class="m-sep">✦</span>
+                        <span class="pixel-font">04.</span><span>PHOTOGRAPHY &amp; VIDEOGRAPHY</span>
+                        <span class="m-sep">✦</span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -713,6 +746,7 @@ $documents = [
                     <a href="#works" class="finder-folder reveal" data-smooth-scroll>
                         <div class="mac-folder" aria-hidden="true">
                             <div class="folder-tab"></div>
+                            <div class="folder-sheet"><span></span><span></span></div>
                             <div class="folder-body">
                                 <span class="folder-num pixel-font">01.</span>
                             </div>
@@ -727,6 +761,7 @@ $documents = [
                     <a href="#creative" class="finder-folder reveal" data-smooth-scroll>
                         <div class="mac-folder" aria-hidden="true">
                             <div class="folder-tab"></div>
+                            <div class="folder-sheet"><span></span><span></span></div>
                             <div class="folder-body">
                                 <span class="folder-num pixel-font">02.</span>
                             </div>
@@ -741,6 +776,7 @@ $documents = [
                     <a href="#resume" class="finder-folder reveal" data-smooth-scroll>
                         <div class="mac-folder" aria-hidden="true">
                             <div class="folder-tab"></div>
+                            <div class="folder-sheet"><span></span><span></span></div>
                             <div class="folder-body">
                                 <span class="folder-num pixel-font">03.</span>
                             </div>
@@ -755,6 +791,7 @@ $documents = [
                     <a href="#certification" class="finder-folder reveal" data-smooth-scroll>
                         <div class="mac-folder" aria-hidden="true">
                             <div class="folder-tab"></div>
+                            <div class="folder-sheet"><span></span><span></span></div>
                             <div class="folder-body">
                                 <span class="folder-num pixel-font">04.</span>
                             </div>
@@ -787,16 +824,20 @@ $documents = [
                 </div>
             </div>
 
-            <!-- Pixel-Numbered Ticker of All 6 Real Projects -->
-            <div class="marquee-strip marquee-dark marquee-pixel" aria-hidden="true">
-                <div class="marquee-track">
-                    <?php for ($loop = 0; $loop < 2; $loop++): ?>
-                        <?php foreach ($projects as $proj): ?>
-                            <span class="pixel-font"><?= htmlspecialchars($proj['code']) ?></span>
-                            <span><?= htmlspecialchars($proj['slug']) ?></span>
-                            <span class="m-sep">✦</span>
-                        <?php endforeach; ?>
-                    <?php endfor; ?>
+            <!-- Pixel-Numbered Seamless Ticker of All 6 Real Projects -->
+            <div class="marquee-strip marquee-dark marquee-pixel" data-marquee data-speed="1.05" aria-hidden="true">
+                <div class="marquee-viewport">
+                    <div class="marquee-track">
+                        <?php for ($loop = 0; $loop < 2; $loop++): ?>
+                            <div class="marquee-group"<?= $loop === 1 ? ' aria-hidden="true"' : '' ?>>
+                                <?php foreach ($projects as $proj): ?>
+                                    <span class="pixel-font"><?= htmlspecialchars($proj['code']) ?></span>
+                                    <span><?= htmlspecialchars($proj['slug']) ?></span>
+                                    <span class="m-sep">✦</span>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endfor; ?>
+                    </div>
                 </div>
             </div>
 
@@ -985,20 +1026,38 @@ $documents = [
                 </div>
             </div>
 
-            <div class="marquee-strip marquee-cobalt marquee-pixel" aria-hidden="true">
-                <div class="marquee-track">
-                    <span class="pixel-font">2A.</span><span>Photography.dsg</span>
-                    <span class="m-sep">✦</span>
-                    <span class="pixel-font">2B.</span><span>Videography.dsg</span>
-                    <span class="m-sep">✦</span>
-                    <span class="pixel-font">2C.</span><span>Motion2D.dsg</span>
-                    <span class="m-sep">✦</span>
-                    <span class="pixel-font">2A.</span><span>Photography.dsg</span>
-                    <span class="m-sep">✦</span>
-                    <span class="pixel-font">2B.</span><span>Videography.dsg</span>
-                    <span class="m-sep">✦</span>
-                    <span class="pixel-font">2C.</span><span>Motion2D.dsg</span>
-                    <span class="m-sep">✦</span>
+            <div class="marquee-strip marquee-cobalt marquee-pixel marquee-reverse" data-marquee data-speed="0.95" aria-hidden="true">
+                <div class="marquee-viewport">
+                    <div class="marquee-track">
+                        <div class="marquee-group">
+                            <span class="pixel-font">2A.</span><span>Photography.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2B.</span><span>Videography.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2C.</span><span>Motion2D.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2A.</span><span>Photography.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2B.</span><span>Videography.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2C.</span><span>Motion2D.dsg</span>
+                            <span class="m-sep">✦</span>
+                        </div>
+                        <div class="marquee-group" aria-hidden="true">
+                            <span class="pixel-font">2A.</span><span>Photography.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2B.</span><span>Videography.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2C.</span><span>Motion2D.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2A.</span><span>Photography.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2B.</span><span>Videography.dsg</span>
+                            <span class="m-sep">✦</span>
+                            <span class="pixel-font">2C.</span><span>Motion2D.dsg</span>
+                            <span class="m-sep">✦</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1125,21 +1184,55 @@ $documents = [
             </div>
         </section>
 
-        <!-- Cobalt Closing Marquee -->
-        <div class="marquee-strip marquee-cobalt" aria-hidden="true">
-            <div class="marquee-track">
-                <span>PORTOFOLIO <?= htmlspecialchars($site['year']) ?></span>
-                <span class="m-sep">↘</span>
-                <span>LET'S WORK TOGETHER</span>
-                <span class="m-sep">↘</span>
-                <span><?= strtoupper(htmlspecialchars($site['nama'])) ?></span>
-                <span class="m-sep">↘</span>
-                <span>PORTOFOLIO <?= htmlspecialchars($site['year']) ?></span>
-                <span class="m-sep">↘</span>
-                <span>LET'S WORK TOGETHER</span>
-                <span class="m-sep">↘</span>
-                <span><?= strtoupper(htmlspecialchars($site['nama'])) ?></span>
-                <span class="m-sep">↘</span>
+        <!-- Crossing Kinetic Ribbons (Behance 3D Ribbon Motif) -->
+        <div class="kinetic-ribbons" aria-hidden="true">
+            <div class="ribbon-band ribbon-back">
+                <div class="marquee-track">
+                    <div class="marquee-group">
+                        <span>PORTOFOLIO <?= htmlspecialchars($site['year']) ?></span>
+                        <span class="m-sep">↘</span>
+                        <span>WEB &amp; AI DEVELOPER</span>
+                        <span class="m-sep">↘</span>
+                        <span>IT SUPPORT &amp; VISUAL MEDIA</span>
+                        <span class="m-sep">↘</span>
+                        <span><?= strtoupper(htmlspecialchars($site['nama'])) ?></span>
+                        <span class="m-sep">↘</span>
+                    </div>
+                    <div class="marquee-group" aria-hidden="true">
+                        <span>PORTOFOLIO <?= htmlspecialchars($site['year']) ?></span>
+                        <span class="m-sep">↘</span>
+                        <span>WEB &amp; AI DEVELOPER</span>
+                        <span class="m-sep">↘</span>
+                        <span>IT SUPPORT &amp; VISUAL MEDIA</span>
+                        <span class="m-sep">↘</span>
+                        <span><?= strtoupper(htmlspecialchars($site['nama'])) ?></span>
+                        <span class="m-sep">↘</span>
+                    </div>
+                </div>
+            </div>
+            <div class="ribbon-band ribbon-front marquee-reverse">
+                <div class="marquee-track">
+                    <div class="marquee-group">
+                        <span>LET'S WORK TOGETHER</span>
+                        <span class="m-sep">✦</span>
+                        <span>SELECTED WORKS [<?= htmlspecialchars($site['year']) ?>]</span>
+                        <span class="m-sep">✦</span>
+                        <span>AVAILABLE FOR PROJECTS</span>
+                        <span class="m-sep">✦</span>
+                        <span>JAKARTA, INDONESIA</span>
+                        <span class="m-sep">✦</span>
+                    </div>
+                    <div class="marquee-group" aria-hidden="true">
+                        <span>LET'S WORK TOGETHER</span>
+                        <span class="m-sep">✦</span>
+                        <span>SELECTED WORKS [<?= htmlspecialchars($site['year']) ?>]</span>
+                        <span class="m-sep">✦</span>
+                        <span>AVAILABLE FOR PROJECTS</span>
+                        <span class="m-sep">✦</span>
+                        <span>JAKARTA, INDONESIA</span>
+                        <span class="m-sep">✦</span>
+                    </div>
+                </div>
             </div>
         </div>
 
